@@ -9,7 +9,10 @@ const read = <T>(key: string): T | null => {
     return null;
   }
 };
+/** بعد المسح ممنوع أي طلب متأخر يكتب تاني، لحد ما حساب يدخل من جديد */
+let sealed = false;
 const write = (key: string, value: unknown) => {
+  if (sealed) return;
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
   } catch {
@@ -17,7 +20,10 @@ const write = (key: string, value: unknown) => {
   }
 };
 
-export const saveSession = (me: Me) => write('me', me);
+export const saveSession = (me: Me) => {
+  sealed = false;
+  write('me', me);
+};
 export const readSession = () => read<Me>('me');
 
 export interface Snapshot { savedAt: number; days: Record<string, DaySchedule>; today: string }
@@ -27,6 +33,7 @@ export const saveSnapshot = (venueId: string, today: DaySchedule, tomorrow: DayS
 
 /** عند تسجيل الخروج أو انتهاء الجلسة: كل البيانات تتمسح من الجهاز */
 export async function clearDevice() {
+  sealed = true;
   try {
     Object.keys(localStorage).filter((k) => k.startsWith(PREFIX)).forEach((k) => localStorage.removeItem(k));
     if ('caches' in window) await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
@@ -36,5 +43,14 @@ export async function clearDevice() {
 }
 
 export function registerServiceWorker() {
-  if ('serviceWorker' in navigator && process.env.NODE_ENV === 'production') void navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if (!('serviceWorker' in navigator) || process.env.NODE_ENV !== 'production') return;
+  // أول زيارة الصفحة لسه مش تحت تحكم الـworker، فبنبعت له اللي يحفظه
+  void navigator.serviceWorker
+    .register('/sw.js')
+    .then(() => navigator.serviceWorker.ready)
+    .then((r) => {
+      const assets = performance.getEntriesByType('resource').map((e) => e.name).filter((u) => u.startsWith(`${location.origin}/_next/static/`));
+      r.active?.postMessage(['/team', '/team/print', location.pathname, ...assets]);
+    })
+    .catch(() => {});
 }

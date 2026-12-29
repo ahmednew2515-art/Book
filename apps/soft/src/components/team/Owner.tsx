@@ -12,17 +12,20 @@ export function Dashboard({ me }: { me: Membership }) {
   const total = x.week.reduce((a, w) => a + w.lostMinutes, 0);
   return (
     <>
-      <div className="title"><h1>{formatDate(x.date)}</h1></div>
+      <div className="title">
+        <h1>{formatDate(x.date)}</h1>
+        <input type="date" className="date" aria-label="يوم تاني" value={x.date} onChange={(e) => d.setDate(e.target.value || undefined)} />
+      </div>
       {!me.setupCompleted && <p className="offline">صفحة الحجز لسه مقفولة. <Link href="/team/setup">كمّلي الإعداد</Link></p>}
       <div className="board">
         <section className="soft gauge">
           <h2>المكان مشغول قد إيه؟</h2>
           <Ring part={x.utilization / 100}><b>{x.utilization}%</b><small>من وقت الشيفتات</small></Ring>
-          <p><b>{formatMoney(x.value)}</b> قيمة {x.count} مواعيد</p>
+          <p data-testid="day-count"><b>{formatMoney(x.value)}</b> قيمة {x.count} مواعيد</p>
         </section>
         <div className="stack">
           <div className="figs">
-            <div>عربون وصل<b>{formatMoney(x.depositReceived)}</b></div>
+            <div data-testid="deposit-received">عربون وصل<b>{formatMoney(x.depositReceived)}</b></div>
             <div>عربون منتظر<b>{formatMoney(x.depositWaiting)}</b>{x.depositWaiting > 0 && <Link href="/team/deposits">راجعي العربون</Link>}</div>
             <div>ما جتش<b>{x.noShowCount}</b></div>
             <div>دقايق ضاعت<b>{x.lostMinutes}</b></div>

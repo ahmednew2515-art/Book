@@ -1,0 +1,1 @@
+{ "extends": "@booking/config/tsconfig.json", "compilerOptions": { "lib": ["ES2022", "DOM"], "types": ["node"] }, "include": ["*.ts", "tests"] }

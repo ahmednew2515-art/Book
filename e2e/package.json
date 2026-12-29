@@ -1,0 +1,19 @@
+{
+  "name": "@booking/e2e",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "e2e": "playwright test",
+    "shots": "playwright test -c shots.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.0",
+    "@booking/config": "workspace:*",
+    "@booking/db": "workspace:*",
+    "@playwright/test": "1.63.0",
+    "postgres": "3.4.9",
+    "tsx": "4.23.18"
+  }
+}

@@ -18,10 +18,11 @@ export function Dashboard({ me }: { me: Membership }) {
       <header className="hero-num">
         <p>قيمة يوم {formatDate(x.date)}</p>
         <h1>{formatMoney(x.value).replace(' جنيه', '')} <small>جنيه</small></h1>
-        <p>{x.count} مواعيد</p>
+        <p data-testid="day-count">{x.count} مواعيد</p>
+        <label className="check noprint">يوم تاني<input type="date" value={x.date} onChange={(e) => d.setDate(e.target.value || undefined)} /></label>
       </header>
       <div className="stats">
-        <div className="pan">عربون وصل<b>{formatMoney(x.depositReceived)}</b></div>
+        <div className="pan" data-testid="deposit-received">عربون وصل<b>{formatMoney(x.depositReceived)}</b></div>
         <div className="pan">عربون منتظر<b>{formatMoney(x.depositWaiting)}</b>{x.depositWaiting > 0 && <Link href="/team/deposits">راجعي العربون</Link>}</div>
         <div className="pan">ما جتش<b>{x.noShowCount}</b></div>
         <div className="pan">دقايق ضاعت<b>{x.lostMinutes}</b></div>
