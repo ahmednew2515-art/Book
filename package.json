@@ -1,0 +1,29 @@
+{
+  "name": "booking",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "dev": "turbo run dev --concurrency=8",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint . --max-warnings=0",
+    "test": "turbo run test --concurrency=1",
+    "db:migrate": "pnpm --filter @booking/db migrate",
+    "db:seed": "pnpm --filter @booking/db seed",
+    "venue:create": "pnpm --filter @booking/db venue:create",
+    "e2e": "pnpm --filter @booking/e2e e2e"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.19.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "turbo": "2.11.18",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
+  }
+}

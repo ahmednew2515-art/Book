@@ -1,0 +1,26 @@
+# التقدم
+
+## خلص
+- [x] المرحلة 1: monorepo، Docker Compose، CI، التوثيق الأولي (Dockerfiles بتتضاف مع التطبيقات)
+- [x] المرحلة 2: `packages/core` و66 اختبار ناجح
+
+## الجاي
+- [ ] 3 قاعدة البيانات والـseed
+- [ ] 4 الـAPI والدخول والصلاحيات واختبارات التزامن
+- [ ] 5 الـworker والرسائل
+- [ ] 6 features وصفحة الحجز
+- [ ] 7 الاستقبال والموظفة
+- [ ] 8 صاحبة المكان والإعدادات
+- [ ] 9 من غير نت والطباعة والتصدير
+- [ ] 10 المراجعة الكاملة
+
+## أوامر
+```
+cp .env.example .env
+docker compose up -d db
+pnpm install
+pnpm test
+```
+بيئة الجلسة السحابية من غير Docker daemon: `pg_ctlcluster 16 main start` وأنشئ مستخدم `booking` وقاعدتين `booking` و`booking_test`.
+
+الفرع: `claude/adoring-maxwell-142umx`

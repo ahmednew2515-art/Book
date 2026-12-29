@@ -1,0 +1,35 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: booking, POSTGRES_PASSWORD: booking, POSTGRES_DB: booking }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U booking" --health-interval 3s --health-retries 20
+    env:
+      DATABASE_URL: postgres://booking:booking@localhost:5432/booking
+      TEST_DATABASE_URL: postgres://booking:booking@localhost:5432/booking_test
+      LINK_SECRET: ci-only-link-secret-ci-only-link-secret
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: PGPASSWORD=booking createdb -h localhost -U booking booking_test
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm --filter @booking/e2e exec playwright install --with-deps chromium
+      - run: pnpm e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: e2e-results, path: e2e/test-results }

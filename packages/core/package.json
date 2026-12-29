@@ -1,0 +1,10 @@
+{
+  "name": "@booking/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc --noEmit", "test": "vitest run" },
+  "dependencies": { "luxon": "3.7.2" },
+  "devDependencies": { "@booking/config": "workspace:*", "@types/luxon": "3.7.6" }
+}
