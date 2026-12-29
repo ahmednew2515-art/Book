@@ -174,3 +174,12 @@ export function useWizard(setup: SetupState) {
     },
   };
 }
+
+/** موبايل صاحبة المكان للملخص اليومي */
+export function useProfile() {
+  const action = useAction();
+  return {
+    busy: action.busy, error: action.message, success: action.success,
+    save: (phone: string) => action.run(() => api.auth.profile({ phone: phone.trim() || null }), 'اتحفظ'),
+  };
+}
