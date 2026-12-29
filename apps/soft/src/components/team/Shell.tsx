@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import { allowed, useSession, type Membership } from '@booking/features';
 import { Failure, Loading, Offline, ThemeButton } from '../ui';
 
@@ -23,6 +23,9 @@ export function Shell({ children, need }: { children: (m: Membership) => ReactNo
   const session = useSession();
   const path = usePathname();
   const m = session.membership;
+  useEffect(() => {
+    document.querySelector('.tabs [aria-current=page]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [path, m?.role]);
   if (session.loading) return <Loading />;
   if (!m) return session.error ? <Failure message={session.error} retry={session.reload} /> : <Loading />;
   return (

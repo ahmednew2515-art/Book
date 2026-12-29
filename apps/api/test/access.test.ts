@@ -124,7 +124,7 @@ describe('الأمان', () => {
     expect(rows.length).toBeGreaterThan(0);
     expect(JSON.stringify(rows)).not.toMatch(/سارة|01011111111|01033333333/);
     await expect(ctx.db.delete(s.auditLog).where(eq(s.auditLog.venueId, a.venueId))).rejects.toThrow();
-    const list = await call(ctx, 'GET', `${a.api}/customers?search=01033333333`, undefined, a.owner);
+    const list = await call(ctx, 'GET', `${a.api}/customers?search=1033333333`, undefined, a.owner);
     const id = list.body.items[0].id;
     expect((await call(ctx, 'POST', `${a.api}/customers/${id}/anonymize`, {}, a.owner)).status).toBe(409);
     await call(ctx, 'POST', `${a.api}/bookings/${otherBooking}/status`, { action: 'cancel' }, a.owner);
@@ -140,6 +140,14 @@ describe('الأمان', () => {
     expect(tries.slice(0, 10).every((x) => x === 401)).toBe(true);
     expect(tries[10]).toBe(429);
   });
+  it('قايمة العميلات فيها عدد حجوزات كل واحدة', async () => {
+    expect((await book(ctx, a, { start: at(9, 15), phone: '01077777777' })).status).toBe(201);
+    expect((await book(ctx, a, { start: at(9, 15), staffId: a.person('هبة').id, phone: '01077777777' })).status).toBe(201);
+    const r = await call(ctx, 'GET', `${a.api}/customers?search=1077777777`, undefined, a.owner);
+    expect(r.status).toBe(200);
+    expect(r.body.items.map((c: { bookings: number }) => c.bookings)).toEqual([2]);
+  });
+
   it('ملخص اللوحة والإعدادات', async () => {
     const d = await call(ctx, 'GET', `${b.api}/dashboard`, undefined, b.owner);
     responses.dashboard.parse(d.body);

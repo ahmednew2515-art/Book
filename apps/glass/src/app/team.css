@@ -2,6 +2,7 @@
 .teamnav a{flex:0 0 auto;min-height:44px;display:grid;place-items:center;padding:4px 14px;border-radius:calc(var(--r2) - 4px);text-decoration:none;font-weight:500;white-space:nowrap}
 .teamnav a[aria-current=page]{background:var(--sel);box-shadow:0 1px 5px var(--sh)}.teamnav .end{margin-inline-start:auto}.teamnav button{min-height:44px;padding:4px 14px;font-weight:500;white-space:nowrap}
 .page{max-width:1240px;margin:auto;padding:0 16px 56px;display:grid;gap:14px}.page>h1{font-size:30px;line-height:1.4;text-shadow:0 1px 18px var(--sh)}
+.pick.steps{flex-wrap:wrap}
 .live{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:500}.live::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ok)}.live.polling::before{background:var(--wa)}.live.offline::before{background:var(--er)}
 .toolbar{padding:10px 14px;border-radius:var(--r2);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .toolbar input[type=date]{min-height:44px;border-radius:var(--ri);border:1px solid var(--mu);background:var(--solid);padding:4px 10px}
@@ -31,7 +32,8 @@ html[data-m=n] .float{--lq:#23130bd9}html[data-m=d] .float{--lq:#fffaf4e0}
 .stage-row{display:grid;grid-template-columns:1fr 90px;gap:8px;padding:10px;border-radius:16px;background:var(--fill)}
 .dayrow{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--ln)}.shiftrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.shiftrow input{min-height:44px;border-radius:12px;border:1px solid var(--mu);background:var(--solid);padding:4px 8px}
 .wide-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--ln)}
-.print table{font-size:14px}
+.print table{font-size:14px}.print td:nth-child(-n+2),.print td[dir=ltr]{white-space:nowrap}
+@media(max-width:600px){.print table{font-size:12px}.print th,.print td{padding:6px 3px}}
 @media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr}.cards.split{grid-template-columns:1fr 420px;align-items:start}}
 @media(min-width:1000px){.g-rec{grid-template-columns:1fr 360px;align-items:start}.g-rec>.toolbar{grid-column:1/-1}.pick{display:none}.cols{grid-template-columns:52px repeat(var(--n),1fr)}.col{display:block}.float{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto}}
 @media print{@page{margin:12mm}body{background:#fff;color:#000}#hair,#lens,.teamnav,.themebtn,.noprint{display:none!important}.pan{background:#fff!important;box-shadow:none;backdrop-filter:none;padding:0}th,td{border-color:#999}}

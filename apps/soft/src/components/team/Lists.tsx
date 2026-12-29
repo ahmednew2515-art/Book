@@ -96,7 +96,7 @@ export function Print({ me, date }: { me: Membership; date?: string }) {
   const day = s.data;
   const list = day.bookings.filter(isVisible);
   return (
-    <section className="soft stack">
+    <section className="soft stack print">
       <div className="row2 between">
         <h1>{day.venueName} — {formatDate(day.date)}</h1>
         <button type="button" className="pri noprint" onClick={() => window.print()}>اطبعي</button>

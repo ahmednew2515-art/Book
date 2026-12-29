@@ -277,7 +277,7 @@ export function ownerRoutes(app: FastifyInstance, db: Database) {
   app.get(`${base}/customers`, async (req) => {
     const m = await member(db, req, 'venue.manage');
     const search = String((req.query as { search?: string }).search ?? '').slice(0, 60).replace(/[%_\\]/g, '\\$&');
-    const rows = await db.select({ c: s.customers, n: sql<number>`(select count(*)::int from bookings b where b.customer_id = ${s.customers.id})` }).from(s.customers)
+    const rows = await db.select({ c: s.customers, n: sql<number>`(select count(*)::int from bookings b where b.customer_id = customers.id)` }).from(s.customers)
       .where(and(eq(s.customers.venueId, m.venueId), search ? or(ilike(s.customers.name, `%${search}%`), ilike(s.customers.phone, `%${search}%`)) : undefined))
       .orderBy(desc(s.customers.createdAt)).limit(50);
     return { items: rows.map(({ c, n }) => ({ id: c.id, name: c.name, phone: c.phone, bookings: n, anonymized: !!c.anonymizedAt })) };

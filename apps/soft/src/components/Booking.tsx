@@ -62,7 +62,7 @@ function Form({ venue }: { venue: PublicVenue }) {
             ))}
           </div>
         </section>
-        <section className="stack">
+        <section className="stack s-details">
           <h2>باسم مين؟</h2>
           <label className="field">
             اسمك

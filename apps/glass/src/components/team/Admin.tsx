@@ -388,7 +388,7 @@ export function Wizard({ s }: { s: SetupState }) {
   const w = useWizard(s);
   return (
     <div className="stack">
-      <ol className="pick" style={{ display: 'flex' }} aria-label="خطوات الإعداد">
+      <ol className="pick steps" style={{ display: 'flex' }} aria-label="خطوات الإعداد">
         {WIZARD_STEPS.map((label, i) => <li key={label}><button type="button" aria-pressed={w.step === i} onClick={() => w.setStep(i)}>{i + 1}. {label}</button></li>)}
       </ol>
       {w.step === 0 && <Settings s={s} />}
