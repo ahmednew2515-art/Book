@@ -3,27 +3,27 @@ export const TEMPLATES = {
   hold: {
     name: 'booking_hold',
     vars: ['name', 'venue', 'service', 'when', 'amount', 'instapay', 'code', 'link'],
-    text: 'أهلًا {name}، معادك في {venue} متحفوظ: {service}، {when}. حوّلي عربون {amount} على إنستاباي {instapay} واكتبي الكود {code}. تفاصيل الحجز: {link}',
+    text: 'أهلًا {name}، معادك في {venue} متحفوظ: {service}، {when}. حوّلي عربون {amount} على إنستاباي {instapay} واكتبي الكود {code}. تفاصيل الحجز: {link} ومستنيينك.',
   },
   confirmed: {
     name: 'booking_confirmed',
     vars: ['name', 'venue', 'service', 'when', 'link'],
-    text: 'أهلًا {name}، معادك في {venue} اتأكد: {service}، {when}. للتغيير أو الإلغاء: {link}',
+    text: 'أهلًا {name}، معادك في {venue} اتأكد: {service}، {when}. للتغيير أو الإلغاء: {link} ومستنيينك.',
   },
   reminder_24h: {
     name: 'booking_reminder_day',
     vars: ['name', 'venue', 'service', 'when', 'link'],
-    text: 'فاكرينك يا {name}: معادك في {venue} بكرة. {service}، {when}. التفاصيل: {link}',
+    text: 'فاكرينك يا {name}: معادك في {venue} بكرة. {service}، {when}. التفاصيل: {link} ومستنيينك.',
   },
   reminder_3h: {
     name: 'booking_reminder_soon',
     vars: ['name', 'venue', 'service', 'when', 'link'],
-    text: 'يا {name}، معادك في {venue} كمان 3 ساعات: {service}، {when}. التفاصيل: {link}',
+    text: 'يا {name}، معادك في {venue} كمان 3 ساعات: {service}، {when}. التفاصيل: {link} ومستنيينك.',
   },
   rescheduled: {
     name: 'booking_rescheduled',
     vars: ['name', 'venue', 'service', 'when', 'link'],
-    text: 'أهلًا {name}، معادك في {venue} اتغير: {service}، {when}. التفاصيل: {link}',
+    text: 'أهلًا {name}، معادك في {venue} اتغير: {service}، {when}. التفاصيل: {link} ومستنيينك.',
   },
   cancelled: {
     name: 'booking_cancelled',
