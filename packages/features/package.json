@@ -1,0 +1,11 @@
+{
+  "name": "@booking/features",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./proxy": "./src/proxy.ts", "./server": "./src/server.ts", "./theme-script": "./src/theme-script.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": { "@booking/contracts": "workspace:*", "@booking/core": "workspace:*" },
+  "peerDependencies": { "react": "19.3.1" },
+  "devDependencies": { "@booking/config": "workspace:*", "@types/react": "19.3.4", "react": "19.3.1" }
+}
