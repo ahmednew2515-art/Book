@@ -1,5 +1,6 @@
 export * from './client';
 export * from './schema';
+export * as schema from './schema';
 export * from './token';
 export * from './env';
 export * from './migrate';
