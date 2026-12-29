@@ -7,3 +7,4 @@ export * from './phone';
 export * from './csv';
 export * from './metrics';
 export * from './permissions';
+export * from './messages';

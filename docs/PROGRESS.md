@@ -5,7 +5,7 @@
 - [x] المرحلة 2: `packages/core` و66 اختبار ناجح
 
 ## الجاي
-- [ ] 3 قاعدة البيانات والـseed
+- [x] 3 قاعدة البيانات (Drizzle + migrations + exclusion constraints) والـseed
 - [ ] 4 الـAPI والدخول والصلاحيات واختبارات التزامن
 - [ ] 5 الـworker والرسائل
 - [ ] 6 features وصفحة الحجز
