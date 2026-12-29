@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch --clear-screen=false src/main.ts",
-    "start": "node dist/main.js",
-    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/main.js --external:@node-rs/* --external:pg-boss --external:postgres --external:drizzle-orm --external:luxon",
+    "start": "tsx src/main.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -17,7 +16,10 @@
     "drizzle-orm": "0.45.4",
     "luxon": "3.7.2",
     "pg-boss": "12.43.0",
-    "postgres": "3.4.9"
+    "postgres": "3.4.9",
+    "tsx": "4.23.18"
   },
-  "devDependencies": { "@booking/config": "workspace:*", "esbuild": "0.28.2", "tsx": "4.23.18" }
+  "devDependencies": {
+    "@booking/config": "workspace:*"
+  }
 }

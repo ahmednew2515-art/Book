@@ -108,6 +108,8 @@ function Form({ venue }: { venue: PublicVenue }) {
             </div>
           </div>
         )}
+      </div>
+      <div className="s-go">
         {f.error && <p className="err" role="alert">{f.error}</p>}
         {s && (
           <div className="go">

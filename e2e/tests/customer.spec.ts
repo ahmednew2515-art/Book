@@ -50,3 +50,24 @@ test('موبايل بأرقام عربي مقبول', async ({ page }, info) => 
   await book(page, { service: 'قص وسشوار', from: 8, who: { ...who, phone: arabic } });
   await expect(page.getByRole('heading', { name: 'معادك اتأكد' })).toBeVisible();
 });
+
+test('اختيار المعاد بطريقة الموقع: ساعة «طري» (صباحًا/مساءً) أو شبكة «زجاج»', async ({ page }, info) => {
+  await page.goto('/beit-nour');
+  await page.getByRole('button', { name: /قص وسشوار/ }).first().click();
+  await pickDay(page, 3);
+  if (info.project.name.startsWith('soft')) {
+    await page.getByRole('button', { name: 'رجوع للساعة' }).click({ timeout: 2000 }).catch(() => {});
+    const period = page.getByRole('group', { name: 'صباحًا أو مساءً' });
+    const ten = (p: string) => page.getByRole('button', { name: `الساعة 10 ${p}`, exact: true });
+    await period.getByRole('button', { name: 'صباحًا' }).click();
+    await expect(ten('صباحًا')).toBeDisabled();
+    await period.getByRole('button', { name: 'مساءً' }).click();
+    await expect(ten('صباحًا')).toHaveCount(0);
+    await page.getByRole('button', { name: 'الساعة 1 مساءً', exact: true }).click();
+    await expect(page.locator('.hub')).toContainText('مساءً');
+    await expect(page.locator('button.slot[aria-pressed=true]')).toContainText('1:00 م');
+  } else {
+    await pickSlot(page);
+  }
+  await expect(page.getByRole('button', { name: 'أكدي الحجز' })).toBeVisible();
+});

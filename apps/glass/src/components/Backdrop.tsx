@@ -25,7 +25,7 @@ export function Backdrop() {
       clearTimeout(timer);
       timer = setTimeout(paint, 150);
     };
-    paint();
+    idle(paint);
     addEventListener('resize', later);
     const mo = new MutationObserver(later);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ['data-m'] });
@@ -46,7 +46,7 @@ export function Backdrop() {
     let raf = 0;
     const run = () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => document.querySelectorAll<HTMLElement>('.lq').forEach((el) => bend(el, defs.current!, made)));
+      raf = requestAnimationFrame(() => idle(() => defs.current && document.querySelectorAll<HTMLElement>('.lq').forEach((el) => bend(el, defs.current!, made))));
     };
     const mo = new MutationObserver(run);
     mo.observe(document.body, { childList: true, subtree: true });
@@ -67,8 +67,13 @@ export function Backdrop() {
   );
 }
 
+/** شغل في وقت فراغ المتصفح عشان الصفحة تفضل تستجيب */
+const idle = (fn: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 800 }) : setTimeout(fn, 32));
+let paintRun = 0;
+
 function hair(cv: HTMLCanvasElement, w: number, h: number, N: boolean) {
-  const d = Math.min(devicePixelRatio || 1, 1.5);
+  const run = ++paintRun;
+  const d = Math.min(devicePixelRatio || 1, w < 600 ? 1 : 1.5);
   cv.width = w * d;
   cv.height = h * d;
   const c = cv.getContext('2d');
@@ -123,14 +128,22 @@ function hair(cv: HTMLCanvasElement, w: number, h: number, N: boolean) {
   m.imageSmoothingQuality = c.imageSmoothingQuality = 'high';
   m.drawImage(small, 0, 0, mid.width, mid.height);
   c.drawImage(mid, 0, 0, w, h);
-  for (let i = 0; i < 1100; i++) {
-    const u = rnd();
-    const b = (rnd() - 0.45) * (N ? 22 : 15);
-    c.strokeStyle = shine(u, b + (N ? 5 : 3) * Math.sin(u * 17), 0.12 + rnd() * 0.26);
-    c.lineWidth = 0.5 + rnd() * 0.8;
-    trace(c, u, (rnd() - 0.5) * h * 0.03);
-    c.stroke();
-  }
+  // الشعرات الرفيعة على دفعات صغيرة
+  const total = w < 600 ? 500 : 1100;
+  let i = 0;
+  const strands = () => {
+    if (run !== paintRun) return;
+    for (const end = Math.min(total, i + 50); i < end; i++) {
+      const u = rnd();
+      const b = (rnd() - 0.45) * (N ? 22 : 15);
+      c.strokeStyle = shine(u, b + (N ? 5 : 3) * Math.sin(u * 17), 0.12 + rnd() * 0.26);
+      c.lineWidth = 0.5 + rnd() * 0.8;
+      trace(c, u, (rnd() - 0.5) * h * 0.03);
+      c.stroke();
+    }
+    if (i < total) idle(strands);
+  };
+  idle(strands);
 }
 
 function bend(el: HTMLElement, svg: SVGSVGElement, made: Map<string, string>) {

@@ -1,5 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { createDb, createVenue } from '@booking/db';
+import { PASSWORD, SERVER_ENV } from '../env';
 import { cairoDate, customer, goToDay, login, openBooking, pickSlot } from './helpers';
 
 test('حجز تليفون من الجدول', async ({ browser }, info) => {
@@ -127,5 +129,56 @@ test('دعوة بلينك لمرة واحدة', async ({ browser }, info) => {
   await g.goto(url.pathname);
   await expect(g.getByRole('button', { name: 'إنشاء الحساب' })).toHaveCount(0);
   await guest.close();
+  await context.close();
+});
+
+test('مكان جديد: أمر الإنشاء، دعوة صاحبة المكان، معالج الإعداد، وصفحة الحجز تفتح', async ({ browser }, info) => {
+  Object.assign(process.env, SERVER_ENV);
+  const slug = `new-${info.project.name}-${Date.now().toString().slice(-6)}`;
+  const { db, close } = createDb(SERVER_ENV.DATABASE_URL, 1);
+  const { inviteUrl } = await createVenue(db, { slug, name: 'مكان جديد', ownerName: 'صاحبة' });
+  await close();
+
+  const context = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: info.project.use.viewport });
+  const page = await context.newPage();
+  await page.goto(new URL(inviteUrl).pathname);
+  await page.getByLabel('اسم المستخدم (إنجليزي)').fill(slug);
+  await page.getByLabel('كلمة السر (10 حروف على الأقل)').fill(PASSWORD);
+  await page.getByRole('button', { name: 'إنشاء الحساب' }).click();
+  await page.waitForURL(/\/team\/setup$/);
+  const saved = page.getByText('اتحفظ').first();
+  const next = page.getByRole('button', { name: 'التالي', exact: true });
+
+  await page.getByLabel('رقم المكان').fill('01000000009');
+  await page.getByRole('button', { name: 'احفظي الإعدادات' }).click();
+  await expect(saved).toBeVisible();
+  await next.click();
+
+  const sunday = page.locator('details > summary', { hasText: 'الأحد' });
+  if (await sunday.count()) await sunday.click();
+  await page.getByRole('group', { name: 'الأحد' }).getByRole('button', { name: 'ضيفي شيفت' }).click();
+  await page.getByRole('button', { name: 'احفظي المواعيد' }).click();
+  await expect(saved).toBeVisible();
+  await next.click();
+
+  const staffForm = page.getByRole('form', { name: 'موظفة جديدة' });
+  await staffForm.getByLabel('اسم الموظفة الجديدة').fill('نادية');
+  await staffForm.getByRole('button', { name: 'ضيفي' }).click();
+  await expect(staffForm.getByLabel('اسم الموظفة الجديدة')).toHaveValue('');
+  await next.click();
+  await next.click();
+
+  await page.getByRole('button', { name: 'خدمة جديدة' }).click();
+  await page.getByLabel('اسم الخدمة').fill('سشوار');
+  await page.getByLabel('السعر (جنيه)').fill('200');
+  await page.getByRole('checkbox', { name: 'نادية' }).or(page.getByRole('button', { name: 'نادية', exact: true })).click();
+  await page.getByRole('button', { name: 'احفظي الخدمة' }).click();
+  await expect(page.getByRole('button', { name: 'تعديل سشوار' })).toBeVisible();
+  await next.click();
+
+  await page.getByRole('button', { name: 'افتحي صفحة الحجز' }).click();
+  await page.waitForURL(/\/team$/);
+  await page.goto(`/${slug}`);
+  await expect(page.getByRole('button', { name: /سشوار/ }).first()).toBeVisible();
   await context.close();
 });

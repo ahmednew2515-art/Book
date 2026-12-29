@@ -77,6 +77,9 @@ importers:
       postgres:
         specifier: 3.4.9
         version: 3.4.9
+      tsx:
+        specifier: 4.23.18
+        version: 4.23.18
       zod:
         specifier: 4.6.7
         version: 4.6.7
@@ -84,12 +87,6 @@ importers:
       '@booking/config':
         specifier: workspace:*
         version: link:../../packages/config
-      esbuild:
-        specifier: 0.28.2
-        version: 0.28.2
-      tsx:
-        specifier: 4.23.18
-        version: 4.23.18
 
   apps/glass:
     dependencies:
@@ -182,16 +179,13 @@ importers:
       postgres:
         specifier: 3.4.9
         version: 3.4.9
+      tsx:
+        specifier: 4.23.18
+        version: 4.23.18
     devDependencies:
       '@booking/config':
         specifier: workspace:*
         version: link:../../packages/config
-      esbuild:
-        specifier: 0.28.2
-        version: 0.28.2
-      tsx:
-        specifier: 4.23.18
-        version: 4.23.18
 
   e2e:
     devDependencies:

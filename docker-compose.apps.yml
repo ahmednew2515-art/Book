@@ -1,0 +1,35 @@
+# تجربة الصور كلها محليًا (مش إعداد نشر):
+# LINK_SECRET=... docker compose -f docker-compose.yml -f docker-compose.apps.yml up --build
+x-env: &env
+  DATABASE_URL: postgres://booking:booking@db:5432/booking
+  LINK_SECRET: ${LINK_SECRET:?حطي LINK_SECRET عشوائي 32 حرف على الأقل}
+  GLASS_URL: http://localhost:3001
+  SOFT_URL: http://localhost:3002
+  API_INTERNAL_URL: http://api:4000
+  COOKIE_SECURE: "false"
+  TRUST_PROXY: "true"
+  WHATSAPP_PROVIDER: log
+services:
+  migrate:
+    build: { context: ., dockerfile: docker/node.Dockerfile, args: { APP: api } }
+    command: ["npm", "--prefix", "/app/packages/db", "run", "--silent", "migrate"]
+    environment: *env
+    depends_on: { db: { condition: service_healthy } }
+  api:
+    build: { context: ., dockerfile: docker/node.Dockerfile, args: { APP: api } }
+    environment: *env
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  worker:
+    build: { context: ., dockerfile: docker/node.Dockerfile, args: { APP: worker } }
+    environment: *env
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  glass:
+    build: { context: ., dockerfile: docker/web.Dockerfile, args: { SITE: glass } }
+    environment: *env
+    ports: ["3001:3000"]
+    depends_on: [api]
+  soft:
+    build: { context: ., dockerfile: docker/web.Dockerfile, args: { SITE: soft } }
+    environment: *env
+    ports: ["3002:3000"]
+    depends_on: [api]
