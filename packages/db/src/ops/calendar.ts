@@ -57,7 +57,10 @@ export async function dayReport(db: Conn, venueId: string, date: LocalDate, tz: 
     if (s.active || rows.some((r) => r.b.staffId === s.id)) minutes.set(s.id, Math.max(0, total));
   }
   const list: MetricBooking[] = rows.map(({ b, d }) => ({
-    staffId: b.staffId, status: b.status, price: b.price, stages: b.stages, deposit: d ? { status: d.status, amount: d.amount } : null,
+    staffId: b.staffId,
+    // الحفظ اللي خلص ما يتحسبش حتى لو الـworker لسه ما شالوش
+    status: b.status === 'pending_deposit' && b.holdExpiresAt && b.holdExpiresAt.getTime() <= Date.now() ? 'expired' : b.status,
+    price: b.price, stages: b.stages, deposit: d ? { status: d.status, amount: d.amount } : null,
   }));
   const m = dayMetrics(list, minutes);
   return { ...m, byStaff: m.byStaff.map((s) => ({ ...s, name: team.find((t) => t.id === s.staffId)!.name })) };

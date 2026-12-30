@@ -24,7 +24,8 @@ export function dayMetrics(bookings: MetricBooking[], shiftMinutesByStaff: Map<s
   return {
     count: live.length,
     value: sum(live.map((b) => b.price)),
-    depositReceived: depositSum(bookings, 'received'),
+    // «محتفظين بيه» (ما جتش) فلوس وصلت فعلًا، فما تطلعش من «اللي وصل»
+    depositReceived: depositSum(bookings, 'received') + depositSum(bookings, 'kept'),
     depositWaiting: depositSum(live, 'waiting'),
     noShowCount: noShow.length,
     lostMinutes: sum(noShow.map((b) => workMinutes(b.stages))),

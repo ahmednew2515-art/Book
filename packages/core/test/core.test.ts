@@ -155,7 +155,7 @@ describe('أدوات', () => {
       ],
       new Map([['mona', 300]]),
     );
-    expect(m).toMatchObject({ value: 2000, depositReceived: 200, depositWaiting: 300, lostMinutes: 75, utilization: 50 });
+    expect(m).toMatchObject({ value: 2000, depositReceived: 300, depositWaiting: 300, lostMinutes: 75, utilization: 50 });
   });
   it('الصلاحيات', () => {
     expect(can('staff', 'customer.phone')).toBe(false);

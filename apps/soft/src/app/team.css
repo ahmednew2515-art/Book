@@ -34,3 +34,6 @@ details.fold{border-radius:28px;box-shadow:var(--up2);padding:6px 18px}details.f
 @media(max-width:600px){table{font-size:12px}th,td{padding:6px 3px}td:nth-child(-n+2){white-space:nowrap}}
 .print>.row2:first-child{padding-inline-end:64px}
 @media print{@page{margin:12mm}body{background:#fff;color:#000}.tabs,.themebtn,.noprint{display:none!important}.shell{margin:0;padding:0}.soft{box-shadow:none;padding:0}th,td{border-color:#999}}
+
+.figs>div,.tile,.q,.flat>li{border:1px solid var(--ln)}
+.gauge{align-content:start}

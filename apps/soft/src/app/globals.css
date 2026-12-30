@@ -56,3 +56,8 @@ h1,h2,h3,p,dl,dd,ol,ul{margin:0;padding:0}ol,ul{list-style:none}small{font-size:
 
 @media(max-width:999px){.s-a{display:contents}.s-b{order:1}.s-details{order:2}.s-go{order:3}}
 @media(min-width:1000px){.s-book{grid-template-rows:auto 1fr}.s-a{grid-column:1;grid-row:1/span 2}.s-b{grid-column:2;grid-row:1}.s-go{grid-column:2;grid-row:2}}
+
+/* راحة العين: حدود خفيفة تفصل الأسطح، والظل لوحده ما كانش كفاية */
+.periods{display:grid;gap:14px}.periods h3{color:var(--mu);font-weight:500;font-size:14px;text-align:center}
+h1,h2,h3{text-wrap:balance}
+.soft,.slot{border:1px solid var(--ln)}

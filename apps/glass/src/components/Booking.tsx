@@ -1,5 +1,5 @@
 'use client';
-import { dayMonth, dayName, dayNote, duration, formatDate, formatMoney, PRIVACY_NOTICE, useBookingFlow, type PublicVenue } from '@booking/features';
+import { byPeriod, dayMonth, dayName, dayNote, duration, formatDate, formatMoney, PRIVACY_NOTICE, useBookingFlow, type PublicVenue } from '@booking/features';
 import { Empty, Failure, Loading, Offline, ThemeButton } from './ui';
 
 export function Booking({ venue }: { venue: PublicVenue }) {
@@ -74,16 +74,23 @@ function Form({ venue }: { venue: PublicVenue }) {
             </button>
           ))}
         </div>
-        <div className="slots" role="group" aria-label="المعاد" aria-busy={f.slots.loading}>
+        <div className="periods" role="group" aria-label="المعاد" aria-busy={f.slots.loading}>
           {f.slots.loading ? (
             <Loading />
           ) : f.slots.error ? (
             <Failure message={f.slots.error} retry={f.slots.reload} />
           ) : f.slots.list.length ? (
-            f.slots.list.map((t) => (
-              <button type="button" key={t.start} className="slot" aria-pressed={f.start === t.start} onClick={() => f.setStart(t.start)}>
-                {t.label}
-              </button>
+            byPeriod(f.slots.list, venue.timezone).map((g) => (
+              <div key={g.label}>
+                <h3>{g.label}</h3>
+                <div className="slots">
+                  {g.slots.map((t) => (
+                    <button type="button" key={t.start} className="slot" aria-pressed={f.start === t.start} onClick={() => f.setStart(t.start)}>
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
             ))
           ) : (
             <Empty>مفيش مواعيد فاضية في اليوم ده. جربي يوم تاني أو «أي حد».</Empty>

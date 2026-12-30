@@ -37,3 +37,9 @@ html[data-m=n] .float{--lq:#23130bd9}html[data-m=d] .float{--lq:#fffaf4e0}
 @media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr}.cards.split{grid-template-columns:1fr 420px;align-items:start}}
 @media(min-width:1000px){.g-rec{grid-template-columns:1fr 360px;align-items:start}.g-rec>.toolbar{grid-column:1/-1}.pick{display:none}.cols{grid-template-columns:52px repeat(var(--n),1fr)}.col{display:block}.float{position:sticky;top:80px;max-height:calc(100vh - 100px);overflow-y:auto}}
 @media print{@page{margin:12mm}body{background:#fff;color:#000}#hair,#lens,.teamnav,.themebtn,.noprint{display:none!important}.pan{background:#fff!important;box-shadow:none;backdrop-filter:none;padding:0}th,td{border-color:#999}}
+
+.dash-head{display:flex;flex-wrap:wrap;gap:16px;align-items:end;justify-content:space-between}.dash-head h1{font-size:clamp(44px,8vw,68px);line-height:1.2;font-variant-numeric:tabular-nums}.dash-head h1 small{font-size:.3em}
+.dash-grid{display:grid;gap:14px}@media(min-width:900px){.dash-grid{grid-template-columns:1fr 1fr}.dash-grid>:first-child{grid-row:span 2}}
+.todo{margin-top:10px}.todo b{font-size:20px;margin-inline-end:4px}
+.meters{display:grid;gap:14px;margin-top:14px}.meters>div{display:grid;grid-template-columns:70px 1fr 44px;gap:12px;align-items:center}.meters i{height:12px;border-radius:8px;background:var(--fill);overflow:hidden}.meters b{display:block;height:100%;border-radius:8px;background:var(--pri)}
+.dash-grid .week u{height:104px}.dash-grid .week span{font-variant-numeric:tabular-nums}

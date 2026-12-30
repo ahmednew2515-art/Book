@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { and, desc, eq, gt, gte, ilike, inArray, lt, lte, or, sql } from 'drizzle-orm';
 import {
-  DEPOSIT_LABEL, MINUTE, STATUS_LABEL, addDays, formatTime, toCsv, utcToLocal, workMinutes,
+  DEPOSIT_LABEL, MINUTE, STATUS_LABEL, addDays, formatTime, toCsv, utcToLocal, countsInValue, workMinutes,
 } from '@booking/core';
 import { schema as s, audit, dayReport, lockVenue, notifyVenue, randomToken, sha256, siteUrl, type Database, type Tx } from '@booking/db';
 import { requests as q, type Dashboard, type Setup } from '@booking/contracts';
@@ -42,13 +42,28 @@ export function ownerRoutes(app: FastifyInstance, db: Database) {
     const { date: wanted } = req.query as { date?: string };
     const date = wanted ? parse(q.localDate, wanted) : await businessToday(db, venue, Date.now());
     const report = await dayReport(db, m.venueId, date, venue.timezone);
-    const missed = await db.select({ date: s.bookings.businessDate, stages: s.bookings.stages }).from(s.bookings)
-      .where(and(eq(s.bookings.venueId, m.venueId), eq(s.bookings.status, 'no_show'), gte(s.bookings.businessDate, addDays(date, -6)), lte(s.bookings.businessDate, date)));
+    const recent = await db.select({ date: s.bookings.businessDate, status: s.bookings.status, price: s.bookings.price, stages: s.bookings.stages, hold: s.bookings.holdExpiresAt })
+      .from(s.bookings).where(and(eq(s.bookings.venueId, m.venueId), gte(s.bookings.businessDate, addDays(date, -6)), lte(s.bookings.businessDate, date)));
+    const now = Date.now();
+    const held = (x: { status: string; hold: Date | null }) => x.status !== 'pending_deposit' || !x.hold || x.hold.getTime() > now;
     const week = Array.from({ length: 7 }, (_, i) => {
       const d = addDays(date, i - 6);
-      return { date: d, lostMinutes: missed.filter((x) => x.date === d).reduce((a, x) => a + workMinutes(x.stages), 0) };
+      const day = recent.filter((x) => x.date === d);
+      return {
+        date: d,
+        lostMinutes: day.filter((x) => x.status === 'no_show').reduce((a, x) => a + workMinutes(x.stages), 0),
+        value: day.filter((x) => countsInValue(x.status) && held(x)).reduce((a, x) => a + x.price, 0),
+      };
     });
-    return { date, ...report, week };
+    const [needs] = await db.select({
+      claimed: sql<number>`count(*) filter (where d.status = 'waiting' and b.status = 'pending_deposit' and b.hold_expires_at > now() and d.claimed_at is not null)::int`,
+      waiting: sql<number>`count(*) filter (where d.status = 'waiting' and b.status = 'pending_deposit' and b.hold_expires_at > now())::int`,
+      refunds: sql<number>`count(*) filter (where d.status = 'refund_due')::int`,
+    }).from(sql`deposits d join bookings b on b.id = d.booking_id`).where(sql`d.venue_id = ${m.venueId}`);
+    const [failed] = await db.select({ n: sql<number>`count(*)::int` }).from(sql`messages x join bookings b on b.id = x.booking_id`)
+      .where(sql`x.venue_id = ${m.venueId} and x.status = 'failed' and b.ends_at > now()`);
+    const attention = { claimed: needs!.claimed, waiting: needs!.waiting, refunds: needs!.refunds, failedMessages: failed!.n };
+    return { date, ...report, week, attention };
   });
 
   app.get(`${base}/setup`, async (req): Promise<Setup> => {

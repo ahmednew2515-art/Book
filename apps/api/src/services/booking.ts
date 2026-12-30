@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto';
 import { and, eq, sql } from 'drizzle-orm';
 import {
-  MINUTE, UNDO, canTransition, customerCanChange, depositAfterCancel, extendHold, type Stage,
+  MINUTE, UNDO, canTransition, utcToLocal, customerCanChange, depositAfterCancel, extendHold, type Stage,
 } from '@booking/core';
 import {
   schema as s, audit, bookingToken, cancelPendingMessages, deactivateBlocks, enqueueBookingMessage, enqueueReminders,
@@ -105,7 +105,8 @@ export async function createBooking(
     const spot = await place(tx, venue, shape, start, { grid: online });
 
     const [customer] = await tx.insert(s.customers).values({ venueId, name: input.name, phone: input.phone })
-      .onConflictDoUpdate({ target: [s.customers.venueId, s.customers.phone], set: { name: input.name } }).returning();
+      // من اللينك ما ينفعش حد يغيّر اسم عميلة مسجلة بمجرد ما يعرف رقمها
+      .onConflictDoUpdate({ target: [s.customers.venueId, s.customers.phone], set: { name: online ? sql`customers.name` : input.name } }).returning();
 
     const needsDeposit = svc.deposit > 0;
     const waived = needsDeposit && !online && !!input.waiveReason;
@@ -181,6 +182,8 @@ export function teamAction(db: Database, venueId: string, id: string, action: Te
     }
     const to = ({ arrive: 'arrived', complete: 'completed', no_show: 'no_show' } as const)[action];
     if (!canTransition(b.status, to)) throw invalidState();
+    // «وصلت» و«خلصت» لمعاد يوم لسه ما جاش كانت بتفضّي وقته لعميلة تانية
+    if (to !== 'no_show' && b.businessDate > utcToLocal(Date.now(), venue.timezone).date) throw conflict('too_early', 'المعاد ده لسه يومه ما جاش');
     if (to === 'no_show' && b.startsAt.getTime() > Date.now()) throw conflict('too_early', 'المعاد لسه ما جاش');
     const next = await update(tx, b, { status: to, completedAt: to === 'completed' ? new Date() : null });
     if (to === 'no_show') {
@@ -212,6 +215,7 @@ export function reschedule(db: Database, venueId: string, id: string, input: { s
       if (!customerCanChange(b.startsAt.getTime(), b.cancelWindowHours, now)) throw conflict('window_closed', 'مهلة التغيير من اللينك خلصت. كلمي المكان.');
       if (start < now || start > now + (venue.bookingWindowDays + 1) * 24 * 60 * MINUTE) throw conflict('past', 'المعاد ده مش متاح');
     }
+    if (b.status !== 'arrived' && start < now - 60 * MINUTE) throw conflict('past', 'المعاد ده عدى');
     const svc = await getService(tx, venueId, b.serviceId);
     const wanted = input.staffId ?? b.staffId;
     if (wanted !== 'any' && !svc.staffIds.includes(wanted)) throw conflict('staff_unavailable', 'الموظفة دي مش بتقدم الخدمة دي');

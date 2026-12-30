@@ -12,3 +12,4 @@ export type * from '@booking/contracts';
 export * from './actions';
 export type { Role } from '@booking/core';
 export * from './dialog';
+export * from './periods';

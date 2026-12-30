@@ -1,3 +1,4 @@
+import { useLive } from './schedule';
 import { useState } from 'react';
 import { ApiError, type AdminService, type AuditPage, type Setup, type TeamBooking, type VenueClient } from '@booking/contracts';
 import { api } from './api';
@@ -6,8 +7,14 @@ import { inputToPiasters, minutesToTime, priceToInput, timeToMinutes } from './t
 
 export function useDashboard(venueId: string | undefined) {
   const [date, setDate] = useState<string | undefined>();
-  const q = useQuery(venueId ? `dash:${venueId}:${date ?? ''}` : null, () => api.venue(venueId!).dashboard(date));
-  return { data: q.data, loading: q.loading && !q.data, error: q.error ? messageOf(q.error) : '', setDate, reload: q.reload };
+  const [updatedAt, setUpdatedAt] = useState<number | null>(null);
+  const q = useQuery(venueId ? `dash:${venueId}:${date ?? ''}` : null, async () => {
+    const data = await api.venue(venueId!).dashboard(date);
+    setUpdatedAt(Date.now());
+    return data;
+  });
+  const live = useLive(venueId, q.reload);
+  return { data: q.data, loading: q.loading && !q.data, error: q.error && !q.data ? messageOf(q.error) : '', setDate, reload: q.reload, live, updatedAt };
 }
 
 /** كل إعدادات المكان + عمليات الحفظ */

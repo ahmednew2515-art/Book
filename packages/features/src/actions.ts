@@ -1,5 +1,5 @@
 import type { BookingDetails } from '@booking/contracts';
-import { can, type Role } from '@booking/core';
+import { can, utcToLocal, type Role } from '@booking/core';
 import type { BookingPanel } from './schedule';
 
 export interface PanelAction { key: string; label: string; primary?: boolean; danger?: boolean; confirm?: string; run: () => unknown }
@@ -11,7 +11,9 @@ export function actionsFor(b: BookingDetails, role: Role, p: BookingPanel): Pane
   const money = can(role, 'deposit.manage');
   if (money && b.deposit?.status === 'waiting' && (b.status === 'pending_deposit' || b.status === 'expired' || (b.status === 'cancelled' && b.deposit.claimedAt)))
     out.push({ key: 'received', label: 'العربون وصل', primary: true, run: () => p.deposit({ action: 'received' }) });
-  if (b.status === 'confirmed') out.push({ key: 'arrive', label: 'وصلت', primary: true, run: () => p.act('arrive') });
+  // السيرفر بيرفضها قبل يوم المعاد، فما نعرضهاش
+  const due = b.businessDate <= utcToLocal(Date.now()).date;
+  if (due && b.status === 'confirmed') out.push({ key: 'arrive', label: 'وصلت', primary: true, run: () => p.act('arrive') });
   if (b.status === 'arrived') out.push({ key: 'complete', label: 'خلصت', primary: true, run: () => p.act('complete') });
   if (write && b.status === 'confirmed') out.push({ key: 'no_show', label: 'ما جتش', run: () => p.act('no_show') });
   if (write && ['pending_deposit', 'confirmed', 'arrived'].includes(b.status)) {

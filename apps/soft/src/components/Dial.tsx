@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { hourIn, type Slot } from '@booking/features';
+import { byPeriod, hourIn, type Slot } from '@booking/features';
 import { Empty } from './ui';
 
 const twelve = (h: number) => h % 12 || 12;
@@ -34,7 +34,7 @@ export function Dial({ slots, value, onChange, timeZone }: { slots: Slot[]; valu
   return (
     <div role="group" aria-label="المعاد">
       {asList ? (
-        <div className="slots all">{slots.map(slotButton)}</div>
+        <div className="periods">{byPeriod(slots, timeZone).map((g) => <div key={g.label}><h3>{g.label}</h3><div className="slots">{g.slots.map(slotButton)}</div></div>)}</div>
       ) : (
         <>
           <div className="period" role="group" aria-label="صباحًا أو مساءً">

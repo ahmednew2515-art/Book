@@ -93,6 +93,7 @@ describe('الصلاحيات', () => {
     expect((await call(ctx, 'GET', `${a.api}/bookings/${otherBooking}`, undefined, a.staff)).status).toBe(404);
     expect((await call(ctx, 'POST', `${a.api}/bookings/${otherBooking}/status`, { action: 'arrive' }, a.staff)).status).toBe(404);
     expect((await call(ctx, 'POST', `${a.api}/bookings/${ownBooking}/status`, { action: 'cancel' }, a.staff)).status).toBe(403);
+    await ctx.db.update(s.bookings).set({ businessDate: day(0) }).where(eq(s.bookings.id, ownBooking));
     expect((await call(ctx, 'POST', `${a.api}/bookings/${ownBooking}/status`, { action: 'arrive' }, a.staff)).body.status).toBe('arrived');
     expect((await call(ctx, 'POST', `${a.api}/bookings/${ownBooking}/status`, { action: 'complete' }, a.staff)).body.status).toBe('completed');
   });

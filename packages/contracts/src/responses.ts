@@ -56,7 +56,8 @@ export const dashboard = z.object({
   date: z.string(), count: z.number(), value: z.number(), depositReceived: z.number(), depositWaiting: z.number(),
   noShowCount: z.number(), lostMinutes: z.number(), utilization: z.number(),
   byStaff: z.array(z.object({ staffId: z.string(), name: z.string(), workMinutes: z.number(), shiftMinutes: z.number(), utilization: z.number() })),
-  week: z.array(z.object({ date: z.string(), lostMinutes: z.number() })),
+  week: z.array(z.object({ date: z.string(), lostMinutes: z.number(), value: z.number() })),
+  attention: z.object({ claimed: z.number(), waiting: z.number(), refunds: z.number(), failedMessages: z.number() }),
 });
 export const adminService = z.object({
   id: z.string(), name: z.string(), description: z.string(), price: z.number(), deposit: z.number(), active: z.boolean(),

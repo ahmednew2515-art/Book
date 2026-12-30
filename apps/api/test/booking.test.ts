@@ -172,11 +172,25 @@ describe('رحلة الحجز والعربون', () => {
     const r = await book(ctx, v);
     const [b] = await ctx.db.select().from(s.bookings).where(eq(s.bookings.code, r.body.booking.code));
     const act = (action: string) => call(ctx, 'POST', `${v.api}/bookings/${b!.id}/status`, { action }, v.reception);
+    // المعاد بعد 5 أيام: ما ينفعش «وصلت» ولا «خلصت»
+    expect((await act('arrive')).body.error).toBe('too_early');
+    await ctx.db.update(s.bookings).set({ businessDate: day(0) }).where(eq(s.bookings.id, b!.id));
     expect((await act('complete')).status).toBe(409);
     expect((await act('arrive')).body.status).toBe('arrived');
     expect((await act('complete')).body.status).toBe('completed');
     expect((await book(ctx, v, { phone: phone(8) })).status).toBe(201);
     expect((await act('undo')).body.error).toBe('slot_taken');
+  });
+
+  it('اللينك ما يغيرش اسم عميلة مسجلة، والنقل لوقت عدى ممنوع', async () => {
+    const v = await makeVenue(ctx);
+    const first = await book(ctx, v, { name: 'سارة', phone: phone(7) });
+    await book(ctx, v, { name: 'حد تاني', phone: phone(7), staffId: v.person('هبة').id });
+    const rows = await ctx.db.select().from(s.customers).where(eq(s.customers.venueId, v.venueId));
+    expect(rows.filter((c) => c.phone?.endsWith(phone(7).slice(1))).map((c) => c.name)).toEqual(['سارة']);
+    const [b] = await ctx.db.select().from(s.bookings).where(eq(s.bookings.code, first.body.booking.code));
+    const r = await call(ctx, 'POST', `${v.api}/bookings/${b!.id}/reschedule`, { start: at(-2, 15) }, v.reception);
+    expect(r.body.error).toBe('past');
   });
 
   it('المد اللي هيخبط يرجّع الحجوزات المتأثرة', async () => {

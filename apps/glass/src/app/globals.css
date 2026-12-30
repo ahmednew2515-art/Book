@@ -52,3 +52,9 @@ html[data-m=n] .bar{--lq:#4a3427c7}html[data-m=d] .bar{--lq:#fffaf4d9}
 @media(max-width:699px){.hero{padding-top:68px}.pers{gap:12px}.per{min-width:54px}}
 @media(prefers-reduced-transparency:reduce){.pan,.lq{background:var(--solid)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* راحة العين */
+.periods{display:grid;gap:14px;margin-top:12px}.periods h3{color:var(--mu);font-weight:500;font-size:14px}.periods .slots{max-height:none;overflow:visible;margin-top:4px}
+.hero h1{font-size:clamp(40px,6vw,68px)}.hero,.page>h1{text-shadow:none}
+h1,h2,h3{text-wrap:balance}
+html[data-m=d]{--pan:#fffaf4ee;--bg:#eadccd}
