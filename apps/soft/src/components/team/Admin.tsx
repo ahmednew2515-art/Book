@@ -292,7 +292,7 @@ function Settings({ s }: { s: SetupState }) {
       <section className="soft form">
         <h2>الرسايل</h2>
         <div className="pills" role="group" aria-label="الموقع الأساسي (لينكات الرسايل)">
-          {([['glass', 'زجاج'], ['soft', 'طري']] as const).map(([k, label]) => <button type="button" key={k} aria-pressed={site === k} onClick={() => setSite(k)}>{label}</button>)}
+          {([['glass', 'زجاج'], ['soft', 'طري'], ['safi', 'صافي']] as const).map(([k, label]) => <button type="button" key={k} aria-pressed={site === k} onClick={() => setSite(k)}>{label}</button>)}
         </div>
         <label className="check"><input type="checkbox" name="summaryEnabled" defaultChecked={v.summaryEnabled} />ملخص يومي على واتساب بعد القفل</label>
       </section>

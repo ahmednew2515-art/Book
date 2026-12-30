@@ -7,7 +7,7 @@ import { manageUrl } from '../token';
 export interface MessageBooking {
   id: string; venueId: string; customerName: string; serviceName: string; startsAt: Date; depositAmount: number; code: string;
 }
-export interface MessageVenue { name: string; instapayAddress: string; timezone: string; primarySite: 'glass' | 'soft' }
+export interface MessageVenue { name: string; instapayAddress: string; timezone: string; primarySite: 'glass' | 'soft' | 'safi' }
 
 function paramsFor(v: MessageVenue, b: MessageBooking) {
   return {
@@ -18,7 +18,7 @@ function paramsFor(v: MessageVenue, b: MessageBooking) {
 }
 
 /** اللينك بيتضاف وقت الإرسال بس، عشان الرمز ما يتخزنش */
-export function messageBody(kind: MessageKind, params: Record<string, string>, bookingId: string | null, site: 'glass' | 'soft') {
+export function messageBody(kind: MessageKind, params: Record<string, string>, bookingId: string | null, site: 'glass' | 'soft' | 'safi') {
   const full = bookingId && (TEMPLATES[kind].vars as readonly string[]).includes('link') ? { ...params, link: manageUrl(site, bookingId) } : params;
   return { full, text: renderMessage(kind, full) };
 }

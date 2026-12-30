@@ -1,0 +1,19 @@
+# Caddy بيمسح X-Forwarded-For اللي جاي من الزائر ويكتب عنوانه الحقيقي
+(site) {
+	encode gzip
+	handle /webhooks/whatsapp {
+		reverse_proxy api:4000
+	}
+	handle {
+		reverse_proxy {args[0]}:3000
+	}
+}
+{$GLASS_DOMAIN} {
+	import site glass
+}
+{$SOFT_DOMAIN} {
+	import site soft
+}
+{$SAFI_DOMAIN} {
+	import site safi
+}

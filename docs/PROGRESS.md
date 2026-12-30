@@ -19,3 +19,6 @@
 شوف README. في بيئة الجلسة السحابية: `pg_ctlcluster 16 main start`.
 
 الفرع: `claude/adoring-maxwell-142umx`
+
+## موقع «صافي»
+اتضاف `apps/safi` (بورت 3003، و`SAFI_URL`).

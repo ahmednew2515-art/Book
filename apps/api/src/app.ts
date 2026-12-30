@@ -44,7 +44,7 @@ export async function buildApp(opts: AppOptions) {
     errorResponseBuilder: () => new HttpError(429, 'rate_limited', 'طلبات كتير. استني دقيقة وجربي تاني.'),
   });
 
-  const origins = new Set([siteUrl('glass'), siteUrl('soft')].map((u) => new URL(u).origin));
+  const origins = new Set([siteUrl('glass'), siteUrl('soft'), siteUrl('safi')].map((u) => new URL(u).origin));
   // CSRF: الكوكي SameSite=Lax، وكمان لازم header مخصص (بيمنع الفورم من موقع تاني) وOrigin معروف
   app.addHook('onRequest', async (req, reply) => {
     reply.header('cache-control', 'no-store');

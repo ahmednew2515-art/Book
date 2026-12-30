@@ -1,4 +1,4 @@
-# موقعي زجاج وطري (Next standalone). docker build -f docker/web.Dockerfile --build-arg SITE=glass .
+# مواقع زجاج وطري وصافي (Next standalone). docker build -f docker/web.Dockerfile --build-arg SITE=glass .
 FROM node:22-bookworm-slim AS build
 ARG SITE=glass
 ENV NEXT_TELEMETRY_DISABLED=1

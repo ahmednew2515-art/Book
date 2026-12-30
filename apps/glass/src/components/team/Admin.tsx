@@ -304,7 +304,7 @@ export function Settings({ s }: { s: SetupState }) {
       </div>
       <label className="field">سياسة العربون والإلغاء<textarea name="policyText" defaultValue={v.policyText} required minLength={10} /></label>
       <label className="field">الموقع الأساسي (لينكات الرسايل)
-        <select name="primarySite" defaultValue={v.primarySite}><option value="glass">زجاج</option><option value="soft">طري</option></select>
+        <select name="primarySite" defaultValue={v.primarySite}><option value="glass">زجاج</option><option value="soft">طري</option><option value="safi">صافي</option></select>
       </label>
       <label className="check"><input type="checkbox" name="summaryEnabled" defaultChecked={v.summaryEnabled} />ملخص يومي على واتساب بعد القفل</label>
       <button type="submit" className="pri" disabled={s.busy}>احفظي الإعدادات</button>

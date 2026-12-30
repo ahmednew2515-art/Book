@@ -5,7 +5,7 @@
 - العميلة بتحجز من الموبايل على `/{slug}` من غير تطبيق ولا كلمة سر.
 - العربون بإنستاباي لحساب المكان مباشرة. الفلوس ما بتعديش على المنصة.
 - الجدول فاهم مراحل الخدمة: وقت الانتظار الموظفة فاضية والكرسي مشغول.
-- موقعين على باك إند واحد: «زجاج» (`apps/glass`) و«طري» (`apps/soft`).
+- تلات مواقع على باك إند واحد: «زجاج» (`apps/glass`) و«طري» (`apps/soft`) و«صافي» (`apps/safi`).
 
 ## التشغيل محليًا
 
@@ -24,6 +24,7 @@ pnpm dev
 |---|---|
 | زجاج | http://localhost:3001/beit-nour |
 | طري | http://localhost:3002/beit-nour |
+| صافي | http://localhost:3003/beit-nour |
 | دخول الفريق | `/team/login` على أي موقع |
 | الـAPI | http://localhost:4000 |
 
@@ -38,7 +39,7 @@ pnpm lint && pnpm typecheck
 pnpm test                     # محتاج قاعدة booking_test (Compose بيعملها)
 pnpm build
 pnpm --filter @booking/e2e exec playwright install chromium   # أول مرة بس
-pnpm e2e                      # نسخة الإنتاج على بورتات 4100 و3101 و3102
+pnpm e2e                      # نسخة الإنتاج على بورتات 4100 و3101 و3102 و3103
 pnpm --filter @booking/e2e shots   # صور كل الشاشات في e2e/shots/out
 ```
 

@@ -5,6 +5,7 @@ x-env: &env
   LINK_SECRET: ${LINK_SECRET:?حطي LINK_SECRET عشوائي 32 حرف على الأقل}
   GLASS_URL: http://localhost:3001
   SOFT_URL: http://localhost:3002
+  SAFI_URL: http://localhost:3003
   API_INTERNAL_URL: http://api:4000
   COOKIE_SECURE: "false"
   TRUST_PROXY: "true"
@@ -32,4 +33,9 @@ services:
     build: { context: ., dockerfile: docker/web.Dockerfile, args: { SITE: soft } }
     environment: *env
     ports: ["3002:3000"]
+    depends_on: [api]
+  safi:
+    build: { context: ., dockerfile: docker/web.Dockerfile, args: { SITE: safi } }
+    environment: *env
+    ports: ["3003:3000"]
     depends_on: [api]

@@ -1,0 +1,17 @@
+{
+  "name": "@booking/safi",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "next dev -p 3003", "build": "next build", "start": "next start -p 3003", "typecheck": "next typegen && tsc --noEmit" },
+  "dependencies": {
+    "@booking/contracts": "workspace:*",
+    "@booking/core": "workspace:*",
+    "@booking/features": "workspace:*",
+    "@fontsource/noto-sans-arabic": "5.3.1",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": { "@booking/config": "workspace:*", "@types/react": "19.3.4", "@types/react-dom": "19.3.0" }
+}

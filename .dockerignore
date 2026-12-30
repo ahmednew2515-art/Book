@@ -2,8 +2,8 @@
 **/.next
 **/dist
 .git
-.env
-.env.*
+**/.env
+**/.env.*
 .turbo
 **/.turbo
 e2e

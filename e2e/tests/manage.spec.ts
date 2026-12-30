@@ -1,7 +1,7 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { book, cairoDate, customer, goToDay, login, openBooking, pickDay, pickSlot } from './helpers';
 
-const PROJECTS = ['glass-390', 'glass-1440', 'soft-390', 'soft-1440'];
+const PROJECTS = ['glass-390', 'glass-1440', 'soft-390', 'soft-1440', 'safi-390', 'safi-1440'];
 /** كل مشروع على أيام لوحده، عشان المشاريع الأربعة على نفس القاعدة */
 const slot = (info: TestInfo, base: number) => base + PROJECTS.indexOf(info.project.name);
 

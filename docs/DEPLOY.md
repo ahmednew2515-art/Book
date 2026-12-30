@@ -1,10 +1,20 @@
 # النشر
 
-ما اتنشرش على أي سيرفر. اللي اتجرّب: بناء الصور الأربعة وتشغيلها محليًا بـ`docker-compose.apps.yml`.
+لسه ما اتنشرش على سيرفر حقيقي. `deploy/up.sh` اتجرّب محليًا بـHTTPS (شهادة Caddy الداخلية): إنشاء مكان، دعوة، معالج الإعداد، وحجز من التلات مواقع.
+
+## أسهل طريقة: سيرفر واحد بأمر واحد
+محتاجة سيرفر Ubuntu (2 جيجا رام أو أكتر) عليه Docker، ومفتوح فيه بورت 80 و443.
+```bash
+unzip booking-project.zip && cd booking
+./deploy/up.sh <IP السيرفر>                         # أو دومينك
+./deploy/new-venue.sh beit-nour "بيت نور" "نور"     # بيطبع لينك دعوة صاحبة المكان
+```
+من غير دومين بيستخدم `sslip.io` (خدمة DNS خارجية مجانية) عشان HTTPS يشتغل. للإطلاق الحقيقي استخدمي دومينك.
+التحديث: هاتي الكود الجديد وشغّلي `./deploy/up.sh` تاني. `deploy/.env` فيه الأسرار، وما يترفعش على git.
 
 ## المطلوب
 - PostgreSQL 16 (امتداد `btree_gist`، والـmigration بيفعّله).
-- 4 خدمات: `api` و`worker` من `docker/node.Dockerfile` (`APP=api|worker`)، و`glass` و`soft` من `docker/web.Dockerfile` (`SITE=glass|soft`).
+- 5 خدمات: `api` و`worker` من `docker/node.Dockerfile` (`APP=api|worker`)، و`glass` و`soft` و`safi` من `docker/web.Dockerfile` (`SITE=glass|soft|safi`). كل موقع محتاج متغيره (`GLASS_URL` و`SOFT_URL` و`SAFI_URL`) في الـAPI والـworker.
 - دومين لكل موقع بـHTTPS.
 
 ## متغيرات البيئة

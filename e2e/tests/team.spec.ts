@@ -38,7 +38,7 @@ test('حجز تليفون من الجدول', async ({ browser }, info) => {
 test('إجازة موظفة تتسجل وتتشال', async ({ browser }, info) => {
   const { context, page } = await login(browser, info, 'reception');
   await page.goto('/team/timeoff');
-  const date = cairoDate(20 + ['glass-390', 'glass-1440', 'soft-390', 'soft-1440'].indexOf(info.project.name));
+  const date = cairoDate(20 + ['glass-390', 'glass-1440', 'soft-390', 'soft-1440', 'safi-390', 'safi-1440'].indexOf(info.project.name));
   const reason = `سبب ${info.project.name}`;
   const button = page.getByRole('group', { name: 'الموظفة' }).getByRole('button', { name: 'دينا' });
   const option = page.locator('select option', { hasText: 'دينا' });

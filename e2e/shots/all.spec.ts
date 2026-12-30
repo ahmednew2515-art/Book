@@ -1,10 +1,10 @@
 import { test, type Page } from '@playwright/test';
-import { GLASS, PASSWORD, SOFT } from '../env';
+import { GLASS, PASSWORD, SAFI, SOFT } from '../env';
 import { book, customer, pickDay, pickSlot } from '../tests/helpers';
 
 const TEAM = ['', '/deposits', '/timeoff', '/print', '/owner', '/services', '/staff', '/resources', '/hours', '/settings', '/log', '/export', '/setup'];
 
-for (const [site, base] of [['glass', GLASS], ['soft', SOFT]] as const) {
+for (const [site, base] of [['glass', GLASS], ['soft', SOFT], ['safi', SAFI]] as const) {
   test(`صور ${site}`, async ({ browser }, info) => {
     for (const width of [390, 1440]) {
       for (const theme of ['d', 'n']) {
@@ -41,6 +41,8 @@ for (const [site, base] of [['glass', GLASS], ['soft', SOFT]] as const) {
         await page.goto('/team');
         await page.getByRole('button', { name: /سارة م\./ }).click();
         await shot('details');
+        const back = page.getByRole('button', { name: 'رجوع للقايمة' });
+        if (await back.isVisible()) await back.click();
         await page.getByRole('button', { name: 'حجز تليفون' }).click();
         await shot('phone');
         await page.goto('/team/staff');

@@ -10,6 +10,11 @@ export function bookingToken(bookingId: string, secret = process.env.LINK_SECRET
   if (!secret || secret.length < 32) throw new Error('LINK_SECRET لازم يبقى 32 حرف على الأقل');
   return createHmac('sha256', secret).update(`booking:${bookingId}`).digest('base64url');
 }
-export const siteUrl = (site: 'glass' | 'soft') =>
-  (site === 'glass' ? process.env.GLASS_URL ?? 'http://localhost:3001' : process.env.SOFT_URL ?? 'http://localhost:3002').replace(/\/$/, '');
-export const manageUrl = (site: 'glass' | 'soft', bookingId: string) => `${siteUrl(site)}/m/${bookingToken(bookingId)}`;
+export type Site = 'glass' | 'soft' | 'safi';
+export const siteUrl = (site: Site) =>
+  ({
+    glass: process.env.GLASS_URL ?? 'http://localhost:3001',
+    soft: process.env.SOFT_URL ?? 'http://localhost:3002',
+    safi: process.env.SAFI_URL ?? 'http://localhost:3003',
+  })[site].replace(/\/$/, '');
+export const manageUrl = (site: Site, bookingId: string) => `${siteUrl(site)}/m/${bookingToken(bookingId)}`;

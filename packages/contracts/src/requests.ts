@@ -80,7 +80,7 @@ export const settingsInput = z.object({
   slotMinutes: z.number().int().min(5).max(120), holdMinutes: z.number().int().min(5).max(1440),
   holdExtendMinutes: z.number().int().min(5).max(1440), cancelWindowHours: z.number().int().min(0).max(336),
   bookingWindowDays: z.number().int().min(1).max(90), maxPendingPerPhone: z.number().int().min(1).max(10),
-  policyText: text(1000).min(10), primarySite: z.enum(['glass', 'soft']), summaryEnabled: z.boolean(),
+  policyText: text(1000).min(10), primarySite: z.enum(['glass', 'soft', 'safi']), summaryEnabled: z.boolean(),
 }).partial();
 export const inviteInput = z.object({ displayName: name, role: z.enum(ROLES), staffId: uuid.nullable().default(null) })
   .refine((v) => v.role !== 'staff' || v.staffId, { message: 'اختاري الموظفة', path: ['staffId'] });

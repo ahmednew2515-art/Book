@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { GLASS, SOFT } from '../env';
+import { GLASS, SAFI, SOFT } from '../env';
 import { book, customer, goToDay, login } from './helpers';
 
 test('حجز من موقع يظهر مباشرة في التاني', async ({ browser }, info) => {
   test.skip(!info.project.name.endsWith('1440'), 'مرة لكل اتجاه كفاية');
-  const [from, to] = info.project.name.startsWith('glass') ? [GLASS, SOFT] : [SOFT, GLASS];
+  const site = info.project.name.split('-')[0] as 'glass' | 'soft' | 'safi';
+  const [from, to] = { glass: [GLASS, SOFT], soft: [SOFT, SAFI], safi: [SAFI, GLASS] }[site] as [string, string];
   const desk = await login(browser, info, 'reception', to);
   const who = customer(info);
   const guest = await browser.newContext({ baseURL: from, viewport: info.project.use.viewport, locale: 'ar-EG', timezoneId: 'Africa/Cairo' });

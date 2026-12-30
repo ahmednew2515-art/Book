@@ -67,7 +67,7 @@ export const setup = z.object({
   settings: z.object({
     slug: z.string(), name: z.string(), area: z.string(), phone: z.string(), instapayAddress: z.string(),
     slotMinutes: z.number(), holdMinutes: z.number(), holdExtendMinutes: z.number(), cancelWindowHours: z.number(),
-    bookingWindowDays: z.number(), maxPendingPerPhone: z.number(), policyText: z.string(), primarySite: z.enum(['glass', 'soft']),
+    bookingWindowDays: z.number(), maxPendingPerPhone: z.number(), policyText: z.string(), primarySite: z.enum(['glass', 'soft', 'safi']),
     summaryEnabled: z.boolean(), setupCompleted: z.boolean(),
   }),
   services: z.array(adminService),

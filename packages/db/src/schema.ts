@@ -27,7 +27,7 @@ export const venues = pgTable('venues', {
   maxPendingPerPhone: integer('max_pending_per_phone').notNull().default(2),
   policyText: text('policy_text').notNull().default(''),
   policyVersion: integer('policy_version').notNull().default(1),
-  primarySite: text('primary_site').$type<'glass' | 'soft'>().notNull().default('glass'),
+  primarySite: text('primary_site').$type<'glass' | 'soft' | 'safi'>().notNull().default('glass'),
   summaryEnabled: boolean('summary_enabled').notNull().default(true),
   setupCompleted: boolean('setup_completed').notNull().default(false),
   createdAt: createdAt(),

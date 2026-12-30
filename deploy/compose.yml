@@ -1,0 +1,70 @@
+# نشر كامل على سيرفر واحد: قاعدة + API + worker + التلات مواقع + HTTPS تلقائي (Caddy).
+# ما تشغليش الملف ده لوحده: استخدمي ./deploy/up.sh
+name: booking-prod
+x-env: &env
+  DATABASE_URL: postgres://booking:${DB_PASSWORD:?}@db:5432/booking
+  LINK_SECRET: ${LINK_SECRET:?}
+  GLASS_URL: https://${GLASS_DOMAIN:?}
+  SOFT_URL: https://${SOFT_DOMAIN:?}
+  SAFI_URL: https://${SAFI_DOMAIN:?}
+  API_INTERNAL_URL: http://api:4000
+  COOKIE_SECURE: "true"
+  TRUST_PROXY: "true"
+  PRODUCT_NAME: ${PRODUCT_NAME:-لينك الحجز}
+  WHATSAPP_PROVIDER: ${WHATSAPP_PROVIDER:-log}
+  WHATSAPP_TOKEN: ${WHATSAPP_TOKEN:-}
+  WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+  WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+  WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+x-app: &app
+  restart: unless-stopped
+  environment: *env
+x-api: &api-build
+  context: ..
+  dockerfile: docker/node.Dockerfile
+  args: { APP: api }
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_USER: booking, POSTGRES_PASSWORD: "${DB_PASSWORD:?}", POSTGRES_DB: booking }
+    volumes: ["pg:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD", "pg_isready", "-U", "booking"], interval: 3s, retries: 30 }
+  migrate:
+    build: *api-build
+    environment: *env
+    command: ["npm", "--prefix", "/app/packages/db", "run", "--silent", "migrate"]
+    depends_on: { db: { condition: service_healthy } }
+  api:
+    <<: *app
+    build: *api-build
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  worker:
+    <<: *app
+    build: { context: .., dockerfile: docker/node.Dockerfile, args: { APP: worker } }
+    depends_on: { migrate: { condition: service_completed_successfully } }
+  glass:
+    <<: *app
+    build: { context: .., dockerfile: docker/web.Dockerfile, args: { SITE: glass } }
+    depends_on: [api]
+  soft:
+    <<: *app
+    build: { context: .., dockerfile: docker/web.Dockerfile, args: { SITE: soft } }
+    depends_on: [api]
+  safi:
+    <<: *app
+    build: { context: .., dockerfile: docker/web.Dockerfile, args: { SITE: safi } }
+    depends_on: [api]
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      GLASS_DOMAIN: ${GLASS_DOMAIN:?}
+      SOFT_DOMAIN: ${SOFT_DOMAIN:?}
+      SAFI_DOMAIN: ${SAFI_DOMAIN:?}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy_data:/data"]
+    depends_on: [glass, soft, safi]
+volumes:
+  pg:
+  caddy_data:
