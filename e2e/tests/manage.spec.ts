@@ -26,16 +26,10 @@ test('رد العربون والاحتفاظ بيه بعد إلغاء من ال�
   const desk = await login(browser, info, 'reception');
   for (const [button, customerSees] of [['اترد العربون', 'العربون اترد.'], ['محتفظين بيه', 'الحجز ده اتلغى']] as const) {
     const who = customer(info);
-    const { date, url } = await book(page, { service: 'بروتين', from: slot(info, 16), who });
+    const { date, url } = await book(page, { service: 'بروتين', staff: 'منى', from: slot(info, 16), who });
     await desk.page.goto('/team');
     await goToDay(desk.page, date);
-    // «أي حد» ممكن يروح لأي موظفة
-    for (const staff of ['منى', 'هبة']) {
-      const pick = desk.page.getByRole('group', { name: 'الموظفة' }).getByRole('button', { name: staff });
-      if (await pick.isVisible()) await pick.click();
-      if (await desk.page.getByRole('button', { name: new RegExp(who.name) }).isVisible()) break;
-    }
-    const panel = await openBooking(desk.page, who.name);
+    const panel = await openBooking(desk.page, who.name, 'منى');
     await panel.getByRole('button', { name: 'العربون وصل' }).click();
     await panel.getByRole('button', { name: 'إلغاء الحجز' }).click();
     await panel.getByRole('button', { name: 'أيوه، إلغاء الحجز' }).click();

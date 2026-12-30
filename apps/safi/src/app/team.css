@@ -10,7 +10,7 @@
 .work{display:grid;gap:14px;align-items:start}
 .agenda{padding:6px 12px}.agenda li+li{border-top:1px solid var(--ln)}.off{padding:10px 8px;color:var(--wa);font-weight:500}
 .appt{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;padding:12px 8px;border:1.5px solid transparent;border-radius:14px;margin:4px 0}
-.appt time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.appt time small,.appt .who b,.appt .who small{display:block}.appt.past{opacity:.75}
+.appt time{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.appt time small,.appt .who b,.appt .who small{display:block}.appt.past time,.appt.past .who b{color:var(--mu)}.appt.past .stagebar i{background:var(--mu)}
 .stagebar{display:flex;gap:2px;height:6px;margin-top:6px;max-width:220px}.stagebar i{background:var(--pri);border-radius:3px}.stagebar i.w{background:var(--ln)}
 .tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--tint);color:var(--ink);white-space:nowrap}.tag.pending_deposit{background:var(--wbg);color:var(--wa)}.tag.cancelled,.tag.expired,.tag.no_show{color:var(--er)}
 .detail{display:none}.work.open .detail{display:block;position:fixed;inset:0;z-index:20;overflow-y:auto;border-radius:0;border:0}.detail .close{margin-bottom:10px}
