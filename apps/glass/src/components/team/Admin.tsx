@@ -159,7 +159,7 @@ function Profile() {
   return (
     <form className="pan form" onSubmit={(ev) => { ev.preventDefault(); void profile.save(String(new FormData(ev.currentTarget).get('phone'))); }}>
       <h2>الملخص اليومي على واتساب</h2>
-      <label className="field">موبايلك (فاضي = من غير رسالة)<input name="phone" type="tel" dir="ltr" /></label>
+      <label className="field">موبايلك (فاضي = من غير رسالة)<input key={profile.phone} name="phone" type="tel" dir="ltr" defaultValue={profile.phone} /></label>
       <button type="submit" className="sec" disabled={profile.busy}>احفظي الرقم</button>
       <Feedback error={profile.error} success={profile.success} />
     </form>

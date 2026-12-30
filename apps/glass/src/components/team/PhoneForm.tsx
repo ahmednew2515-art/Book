@@ -1,15 +1,16 @@
 'use client';
-import { formatMoney, type PhoneBooking } from '@booking/features';
+import { formatMoney, useDialog, type PhoneBooking } from '@booking/features';
 import { Empty, Loading } from '../ui';
 
 export function PhoneForm({ f }: { f: PhoneBooking }) {
+  const ref = useDialog<HTMLDivElement>(f.open, f.close);
   if (!f.open) return null;
   return (
-    <div className="modal" role="dialog" aria-modal="true" aria-label="حجز تليفون" onKeyDown={(e) => e.key === 'Escape' && f.close()}>
+    <div className="modal" role="dialog" aria-modal="true" aria-label="حجز تليفون" ref={ref}>
       <form className="pan form" noValidate onSubmit={(e) => { e.preventDefault(); void f.submit(); }}>
         <div className="row2 between"><h2>حجز تليفون</h2><button type="button" className="sec" onClick={f.close}>إغلاق</button></div>
         <label className="field">الخدمة
-          <select autoFocus value={f.serviceId} onChange={(e) => f.setServiceId(e.target.value)}>
+          <select value={f.serviceId} onChange={(e) => f.setServiceId(e.target.value)}>
             {f.services.map((s) => <option key={s.id} value={s.id}>{s.name} — {formatMoney(s.price)}</option>)}
           </select>
         </label>

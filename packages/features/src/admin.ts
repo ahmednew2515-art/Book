@@ -178,7 +178,9 @@ export function useWizard(setup: SetupState) {
 /** موبايل صاحبة المكان للملخص اليومي */
 export function useProfile() {
   const action = useAction();
+  const q = useQuery('profile', () => api.auth.me());
   return {
+    phone: q.data?.user.phone ?? '',
     busy: action.busy, error: action.message, success: action.success,
     save: (phone: string) => action.run(() => api.auth.profile({ phone: phone.trim() || null }), 'اتحفظ'),
   };

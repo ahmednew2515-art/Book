@@ -57,7 +57,7 @@ export function Schedule({ me }: { me: Membership }) {
         )}
       </div>
       <aside className="float lq" id="details" aria-label="تفاصيل الحجز">
-        <Panel key={selected} panel={panel} day={day} me={me} readOnly={s.readOnly} />
+        <Panel key={selected} panel={panel} day={day} me={me} readOnly={s.readOnly} onSelect={select} />
       </aside>
       <PhoneForm f={phone} />
     </div>

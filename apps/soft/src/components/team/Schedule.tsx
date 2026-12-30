@@ -93,7 +93,7 @@ export function Schedule({ me }: { me: Membership }) {
           {done.length > 0 && <section><h2>خلص</h2><div style={{ marginTop: 14 }}>{done.map(row)}</div></section>}
         </div>
         <aside className="soft detail" id="details" aria-label="تفاصيل الحجز">
-          <Panel key={selected} panel={panel} day={day} me={me} readOnly={s.readOnly} />
+          <Panel key={selected} panel={panel} day={day} me={me} readOnly={s.readOnly} onSelect={select} />
         </aside>
       </div>
       <PhoneForm f={phone} today={day.today} timeZone={day.timezone} />

@@ -1,14 +1,15 @@
 'use client';
-import { dayName, dayMonth, addDays, formatMoney, type PhoneBooking } from '@booking/features';
+import { dayName, dayMonth, addDays, formatMoney, useDialog, type PhoneBooking } from '@booking/features';
 import { Dial } from '../Dial';
 import { Loading } from '../ui';
 
 export function PhoneForm({ f, today, timeZone }: { f: PhoneBooking; today: string; timeZone: string }) {
+  const ref = useDialog<HTMLDivElement>(f.open, f.close);
   if (!f.open) return null;
   return (
-    <div className="sheet" role="dialog" aria-modal="true" aria-label="حجز تليفون" onKeyDown={(e) => e.key === 'Escape' && f.close()}>
+    <div className="sheet" role="dialog" aria-modal="true" aria-label="حجز تليفون" ref={ref}>
       <form className="form" noValidate onSubmit={(e) => { e.preventDefault(); void f.submit(); }}>
-        <div className="row2 between"><h2>حجز تليفون</h2><button type="button" className="sec" onClick={f.close} autoFocus>إغلاق</button></div>
+        <div className="row2 between"><h2>حجز تليفون</h2><button type="button" className="sec" onClick={f.close}>إغلاق</button></div>
         <fieldset><legend>الخدمة</legend>
           <div className="pills">{f.services.map((s) => <button type="button" key={s.id} aria-pressed={f.serviceId === s.id} onClick={() => f.setServiceId(s.id)}>{s.name}</button>)}</div>
         </fieldset>

@@ -6,7 +6,7 @@ import {
 } from '@booking/features';
 import { Empty, Failure, Feedback, Loading } from '../ui';
 
-export function Panel({ panel: p, day, me, readOnly }: { panel: BookingPanel; day: DaySchedule; me: Membership; readOnly: boolean }) {
+export function Panel({ panel: p, day, me, readOnly, onSelect }: { panel: BookingPanel; day: DaySchedule; me: Membership; readOnly: boolean; onSelect: (id: string) => void }) {
   const [ask, setAsk] = useState<PanelAction | null>(null);
   const [waiving, setWaiving] = useState(false);
   const b = p.booking;
@@ -44,7 +44,7 @@ export function Panel({ panel: p, day, me, readOnly }: { panel: BookingPanel; da
       {p.affected.length > 0 && (
         <div className="alts">
           <p className="warn">الحجوزات المتأثرة (انقليها الأول):</p>
-          <ul>{p.affected.map((x) => <li key={x.id}>{x.customerName}، {formatTime(Date.parse(x.startsAt), tz)}</li>)}</ul>
+          <ul>{p.affected.map((x) => <li key={x.id}><button type="button" className="sec" onClick={() => onSelect(x.id)}>افتحي حجز {x.customerName}، {formatTime(Date.parse(x.startsAt), tz)}</button></li>)}</ul>
         </div>
       )}
       {p.alternatives.length > 0 && <p className="warn">الوقت اتاخد، فالعربون اتسجل «مستحق الرد». مواعيد بديلة: {p.alternatives.map((s) => s.label).join('، ')}</p>}

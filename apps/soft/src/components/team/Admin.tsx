@@ -1,7 +1,7 @@
 'use client';
 import { useState, type ReactNode } from 'react';
 import {
-  AUDIT_LABEL, duration, formatDate, formatDateTime, formatMoney, minutesToTime, ROLE_LABEL, STAGE_LABEL, useAudit, useCustomers,
+  AUDIT_LABEL, duration, formatDate, formatDateTime, formatMoney, minutesToTime, ROLE_LABEL, STAGE_LABEL, useAudit, useCustomers, useDialog,
   useInviteMember, useOverrideForm, useProfile, useServiceEditor, useSetup, useWeekEditor, useWizard, WEEKDAYS, WIZARD_STEPS,
   type Membership, type Role, type SetupState,
 } from '@booking/features';
@@ -25,6 +25,7 @@ function Status({ s }: { s: SetupState }) {
 // ---------- الخدمات: بلاطات، والتعديل في ورقة ----------
 function Services({ s }: { s: SetupState }) {
   const e = useServiceEditor(s);
+  const dialog = useDialog<HTMLDivElement>(!!e.editing, e.close);
   const d = s.data!;
   const pill = (on: boolean, label: string, toggle: () => void, key: string) => <button type="button" key={key} aria-pressed={on} onClick={toggle}>{label}</button>;
   return (
@@ -44,10 +45,10 @@ function Services({ s }: { s: SetupState }) {
         </ul>
       )}
       {e.editing && (
-        <div className="sheet" role="dialog" aria-modal="true" aria-label="بيانات الخدمة" onKeyDown={(ev) => ev.key === 'Escape' && e.close()}>
+        <div className="sheet" role="dialog" aria-modal="true" aria-label="بيانات الخدمة" ref={dialog}>
           <form className="form" onSubmit={(ev) => { ev.preventDefault(); void e.save(); }}>
             <h2>{e.editing === 'new' ? 'خدمة جديدة' : 'تعديل الخدمة'}</h2>
-            <label className="field">اسم الخدمة<input autoFocus required minLength={2} value={e.draft.name} onChange={(ev) => e.set({ name: ev.target.value })} /></label>
+            <label className="field">اسم الخدمة<input required minLength={2} value={e.draft.name} onChange={(ev) => e.set({ name: ev.target.value })} /></label>
             <label className="field">وصف قصير<input value={e.draft.description} onChange={(ev) => e.set({ description: ev.target.value })} /></label>
             <div className="duo">
               <label className="field">السعر (جنيه)<input required inputMode="decimal" dir="ltr" value={e.draft.price} onChange={(ev) => e.set({ price: ev.target.value })} /></label>
@@ -141,7 +142,7 @@ function Profile() {
   return (
     <form className="soft form" onSubmit={(ev) => { ev.preventDefault(); void profile.save(String(new FormData(ev.currentTarget).get('phone'))); }}>
       <h2>الملخص اليومي على واتساب</h2>
-      <label className="field">موبايلك (فاضي = من غير رسالة)<input name="phone" type="tel" dir="ltr" /></label>
+      <label className="field">موبايلك (فاضي = من غير رسالة)<input key={profile.phone} name="phone" type="tel" dir="ltr" defaultValue={profile.phone} /></label>
       <button type="submit" className="sec" disabled={profile.busy}>احفظي الرقم</button>
       <Feedback error={profile.error} success={profile.success} />
     </form>
