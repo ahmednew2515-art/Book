@@ -3,9 +3,9 @@
 x-env: &env
   DATABASE_URL: postgres://booking:booking@db:5432/booking
   LINK_SECRET: ${LINK_SECRET:?حطي LINK_SECRET عشوائي 32 حرف على الأقل}
-  GLASS_URL: http://localhost:3001
-  SOFT_URL: http://localhost:3002
-  SAFI_URL: http://localhost:3003
+  GLASS_URL: ${GLASS_URL:-http://localhost:3001}
+  SOFT_URL: ${SOFT_URL:-http://localhost:3002}
+  SAFI_URL: ${SAFI_URL:-http://localhost:3003}
   API_INTERNAL_URL: http://api:4000
   COOKIE_SECURE: "false"
   TRUST_PROXY: "true"
